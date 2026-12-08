@@ -25,6 +25,7 @@ WP_ENV_HOME=../.wp-env npm run env:stop    # optional
   Permalink notice and Uninstall. The Origin is mocked with `pre_http_request`, so no network is needed.
   As of the last run in 2026-06 there were 43 tests, all passing.
 - `vendor/` must exist on the host, because the container uses the mounted repo's `vendor/bin/phpunit`.
+- CI runs this suite across a core matrix (the `integration` job in `ci.yml`: 6.5, latest, trunk). To run against another core locally, write a gitignored `.wp-env.override.json` such as `{"core":"WordPress/WordPress#6.5"}`, run `wp-env start --update`, and delete the file and run `--update` again afterwards.
 
 ## WordPress Plugin Check
 - CI runs `WordPress/plugin-check-action@v1` against the `git archive` package, extracted into a folder named

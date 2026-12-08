@@ -117,6 +117,17 @@ repeated Misses for a genuinely-absent file stop re-hitting the Origin.
   runs still uses the PHPUnit 9 API (`parseTestMethodAnnotations()`) that was
   removed in PHPUnit 10 — integration tests cannot run on 10. Do not "upgrade"
   PHPUnit past 9 without first confirming the WP test suite supports it.
+  The pin still holds for WordPress 7.2: core's test suite supports PHPUnit 8
+  and 9, and support for 11.1+ is still in progress (core Trac #62004).
+- **Integration suite runs in CI across a core matrix.** The `integration` job
+  in `.github/workflows/ci.yml` runs `npm run test:integration` under wp-env
+  against the declared minimum (`WordPress/WordPress#6.5`), latest stable
+  (`core: null`) and trunk (`WordPress/WordPress`, advisory via
+  `continue-on-error`; never make it a required status check, since it shows
+  as failed on PRs whenever trunk breaks). Each leg writes a gitignored
+  `.wp-env.override.json` with its `core` value. That matrix is the evidence
+  for `Requires at least` and `Tested up to`. Add a leg when proving a new core
+  release. There is no branch per core version.
 - **Coding standards: a PSR-4 OOP profile, not classic procedural WPCS.** This
   plugin is namespaced PSR-4 OOP (strict types, enums, typed properties). The
   phpcs ruleset keeps WordPress-Extra's security/best-practice sniffs but drops

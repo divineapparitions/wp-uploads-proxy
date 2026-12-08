@@ -7,7 +7,7 @@ state**, which the tracked doc doesn't.
 ## Pipelines (`.github/workflows/`)
 | Workflow | Trigger | Does |
 |---|---|---|
-| `ci.yml` | push to `master`/`main`, every PR | PHP 8.2/8.3/8.4 matrix running `composer lint`, `analyze` and `test`, plus the **Plugin Check** job on the `git archive` package |
+| `ci.yml` | push to `master`/`main`, every PR | PHP 8.2/8.3/8.4 matrix running `composer lint`, `analyze` and `test`, plus the **Plugin Check** job on the `git archive` package, plus the **`integration`** job running the wp-env suite on WordPress 6.5, latest stable and trunk (trunk advisory, `continue-on-error`) |
 | `deploy.yml` | **GitHub Release published** | `10up/action-wordpress-plugin-deploy` (pinned SHA, v2.3.0) commits to SVN `trunk` and `tags/<ver>`; a leading `v` is stripped from the tag; `SLUG=divine-apparitions-uploads-proxy`; files filtered by `.distignore` |
 | `assets.yml` | push to `master` touching `.wordpress-org/**`, or manual dispatch | `10up/action-wordpress-plugin-asset-update` (pinned SHA, v2.2.0) syncs `.wordpress-org/` to SVN `assets/` |
 

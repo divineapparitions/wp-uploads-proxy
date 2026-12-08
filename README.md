@@ -146,6 +146,8 @@ session. To reuse a single wp-env Docker stack across several sibling plugins
 (instead of one per project), point `WP_ENV_HOME` at a shared directory before
 the `npm` commands — e.g. `WP_ENV_HOME=../.wp-env npm run test:integration`.
 
+CI runs the integration suite across a WordPress core matrix (the 6.5 minimum, latest stable, and trunk as an advisory leg).
+
 > PHPUnit is pinned to `^9.6`: the WordPress core test suite that wp-env runs
 > still uses a PHPUnit 9 API removed in PHPUnit 10, so integration tests cannot
 > run on 10.
