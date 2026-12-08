@@ -1,0 +1,77 @@
+{
+  "skill": "init-discovery",
+  "manifestVersion": 1,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sections": [
+        {
+          "id": "must-knows",
+          "fp": "7d6bd41a0f39"
+        },
+        {
+          "id": "at-a-glance",
+          "fp": "cd265601ccb6"
+        },
+        {
+          "id": "pointers",
+          "fp": "816b12c65b41"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "sections": [
+        {
+          "id": "index",
+          "fp": "4b8f6bf63622"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/gotchas.md",
+      "sections": [
+        {
+          "id": "body",
+          "fp": "863de6b520c6"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/local-workspace.md",
+      "sections": [
+        {
+          "id": "body",
+          "fp": "ee2e9825a2a7"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "sections": [
+        {
+          "id": "body",
+          "fp": "14756da3fae6"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/release-and-deploy.md",
+      "sections": [
+        {
+          "id": "body",
+          "fp": "5215686898b0"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/testing.md",
+      "sections": [
+        {
+          "id": "body",
+          "fp": "5b49b873862e"
+        }
+      ]
+    }
+  ]
+}

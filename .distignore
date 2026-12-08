@@ -46,6 +46,9 @@
 
 # Project docs not needed inside the installed plugin
 /docs
+/AGENTS.md
+/CLAUDE.md
+/CLAUDE.local.md
 /CONTEXT.md
 /CONTRIBUTING.md
 /CLA.md

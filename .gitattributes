@@ -24,6 +24,8 @@
 /package-lock.json export-ignore
 /.wp-env.json     export-ignore
 /docs             export-ignore
+/AGENTS.md        export-ignore
+/CLAUDE.md        export-ignore
 /CONTEXT.md       export-ignore
 /CONTRIBUTING.md  export-ignore
 /CLA.md           export-ignore
