@@ -72,6 +72,44 @@ Then:
 > Known drift to reconcile at the next release: `readme.txt` `Stable tag` may lag
 > the plugin `Version` — verify all three markers match before tagging.
 
+## New WordPress core release (compatibility routine)
+
+Run this whenever WordPress ships a new major or minor core version. If nothing
+breaks, the result is a **readme-only** update with no plugin version bump.
+
+1. **CI core matrix.** Check that the `integration` job in `ci.yml` is green. It
+   runs the wp-env suite on WordPress 6.5 (the `Requires at least` floor), latest
+   stable and trunk. Trunk is advisory (`continue-on-error`). Re-run it on
+   `master` if the last run predates the core release, so that "latest" resolves
+   to the new version. The `latest` leg covers a GA release automatically, so it
+   needs no new leg. To prove a beta or RC before GA, temporarily add a leg
+   pinned to that pre-release.
+2. **Local wp-env on the new core.** `.wp-env.json` pins `"core": null`, so
+   `WP_ENV_HOME=../.wp-env npx wp-env start --update` pulls the new release.
+   Confirm it with `WP_ENV_HOME=../.wp-env npx wp-env run cli wp core version`,
+   then run `WP_ENV_HOME=../.wp-env npm run test:integration`, `composer check`
+   and `composer build` (which must print `OK`). Run Plugin Check on the built
+   zip, extracted into a `divine-apparitions-uploads-proxy/` folder (see
+   "Building the upload package"). Expect exactly one error before the bump,
+   `outdated_tested_upto_header`, and 0 errors and 0 warnings after it.
+3. **If everything is green: readme-only bump.** Set `Tested up to:` in
+   `readme.txt` to the new core version. Do **not** touch `Stable tag` or the
+   plugin `Version`. Add a `### Compatibility` entry under `[Unreleased]` in
+   `CHANGELOG.md`. On push to `master`, `assets.yml` (which also triggers on
+   `readme.txt`) pushes the readme to SVN `trunk` and `tags/<Stable tag>`. No
+   GitHub Release is needed. The asset action fails with exit 1 if any other
+   shipped file differs from SVN `trunk`, so this path can never ship code by
+   accident. The readme-only path therefore works only while `master`'s shipped
+   files still match the last release. If `master` holds unreleased shipped code,
+   the action deploys nothing (readme and assets included), so fold the
+   `Tested up to` bump into the next patch release instead. Any push to `master`
+   that touches `readme.txt` goes live on WordPress.org immediately, in `trunk`
+   and `tags/<Stable tag>`, so never describe unreleased features in `readme.txt`
+   ahead of a release.
+4. **If anything breaks:** do not bump `Tested up to`. Fix it on `master` and cut
+   a patch release through the version bump checklist above. Bump `Tested up to`
+   in that same release.
+
 ## GitHub
 
 Canonical repo: **`github.com/divineapparitions/wp-uploads-proxy`** (the Divine
@@ -105,12 +143,14 @@ automation:
   GitHub repo name), and a leading `v` on the tag is stripped so the SVN tag matches
   `readme.txt` `Stable tag`.
 - `.github/workflows/assets.yml`: on push to `master` touching `.wordpress-org/`
-  (or via `workflow_dispatch`), `10up/action-wordpress-plugin-asset-update` (pinned
-  to a commit SHA) pushes the `.org` page assets (banner, icon, screenshots) to the
-  SVN `assets/` directory (outside `trunk`). Put the images in `.wordpress-org/` —
-  see its `README.md` for names and sizes. `.wordpress-org/` is excluded from
-  `.distignore` and `.gitattributes`, so it is never copied into `trunk` or the
-  shipped package.
+  or `readme.txt` (or via `workflow_dispatch`),
+  `10up/action-wordpress-plugin-asset-update` (pinned to a commit SHA) pushes the
+  `.org` page assets (banner, icon, screenshots) to the SVN `assets/` directory
+  (outside `trunk`), and `readme.txt` to SVN `trunk` and `tags/<Stable tag>`. It
+  exits 1 if any other shipped file differs from `trunk`. Put the images in
+  `.wordpress-org/` — see its `README.md` for names and sizes. `.wordpress-org/`
+  is excluded from `.distignore` and `.gitattributes`, so it is never copied into
+  `trunk` or the shipped package.
 - Both workflows require the `SVN_USERNAME` and `SVN_PASSWORD` repository secrets
   (Settings → Secrets and variables → Actions).
 - Because there are no runtime dependencies, the build needs no `composer install`
