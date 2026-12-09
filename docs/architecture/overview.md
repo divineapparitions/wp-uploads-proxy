@@ -14,7 +14,7 @@ of `wp-content/uploads`. It's a plugin repo, not a site: there is no theme, no C
 - `docs/releasing.md`: packaging and the WordPress.org release process.
 
 ## Stack
-- PHP **8.2+** with WordPress **6.5+**. `readme.txt` says `Tested up to: 7.0`. CI runs on PHP 8.2, 8.3 and 8.4.
+- PHP **8.2+** with WordPress **6.5+**. `readme.txt` says `Tested up to: 7.2`. CI runs on PHP 8.2, 8.3 and 8.4, and the integration suite runs on WordPress 6.5, latest and trunk.
 - Namespaced PSR-4 OOP under `DivineApparitions\UploadsProxy\`, using strict types and enums.
 - **No runtime Composer dependencies.** `autoload.php` is a hand-rolled PSR-4 loader, so the plugin runs from a plain zip with no build step.
 - Composer is used for dev tools only: PHPUnit `^9.6` with Brain Monkey and polyfills, PHPStan 2 with the WordPress extension, and WPCS 3 with PHPCompatibility-WP.

@@ -28,7 +28,7 @@
   `icon-256x256.png`, `banner-1544x500.png` and similar files to `.wordpress-org/` (the names are listed in its README).
 - **`master` is 1 commit ahead of origin** (`e549e55`). The maintainer pushes.
 - **The SVN working copy is at an old revision.** Run `svn up` before using it, and ignore the unversioned `.idea/` in it.
-- `Tested up to: 7.0`. Re-check it against the current WordPress release before the next deploy.
+- `Tested up to` is `7.2` (since 2026-12-08). When a new WordPress major ships, follow the "New WordPress core release" routine in `docs/releasing.md`.
 
 No other known landmines, per the maintainer (2026-12-08). Add them here as they turn up.
 <!-- init-discovery:end id="body" -->
