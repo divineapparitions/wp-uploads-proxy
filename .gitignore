@@ -33,3 +33,6 @@ phpunit.xml
 /.vscode/
 .DS_Store
 Thumbs.db
+
+# Source artwork for the WordPress.org icons (local only; keep out of SVN assets/)
+/.wordpress-org/da-uploads-proxy.jpeg
